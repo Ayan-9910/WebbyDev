@@ -2,10 +2,10 @@
 module.exports = {
   darkMode: ["class"],
   content: [
-    './pages/**/*.{ts,tsx}',
-    './components/**/*.{ts,tsx}',
-    './app/**/*.{ts,tsx}',
-    './src/**/*.{ts,tsx}',
+    "./pages/**/*.{ts,tsx}",
+    "./components/**/*.{ts,tsx}",
+    "./app/**/*.{ts,tsx}",
+    "./src/**/*.{ts,tsx}",
   ],
   prefix: "",
   theme: {
@@ -51,6 +51,31 @@ module.exports = {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
+        superhero: {
+          red: "#DC2626",
+          blue: "#1E40AF",
+          darkBlue: "#1E3A8A",
+          lightBlue: "#3B82F6",
+          webRed: "#E53E3E",
+          webBlue: "#2B6CB0",
+          spiderRed: "#C53030",
+          spiderBlue: "#2C5282",
+        },
+      },
+      backgroundImage: {
+        "superhero-gradient":
+          "linear-gradient(135deg, #DC2626 0%, #1E40AF 100%)",
+        "hero-gradient":
+          "linear-gradient(135deg, #1E3A8A 0%, #DC2626 50%, #1E40AF 100%)",
+        "card-gradient": "linear-gradient(145deg, #1E40AF 0%, #DC2626 100%)",
+        "skill-gradient":
+          "linear-gradient(135deg, #DC2626 0%, #7C3AED 50%, #1E40AF 100%)",
+        "web-pattern":
+          "radial-gradient(circle at 25% 25%, #DC2626 2px, transparent 2px), radial-gradient(circle at 75% 75%, #1E40AF 2px, transparent 2px)",
+        "spider-web":
+          "conic-gradient(from 0deg at 50% 50%, #DC2626 0deg, transparent 60deg, #1E40AF 120deg, transparent 180deg, #DC2626 240deg, transparent 300deg)",
+        "web-gradient":
+          "linear-gradient(45deg, #DC2626 0%, #7C3AED 25%, #1E40AF 50%, #DC2626 75%, #1E40AF 100%)",
       },
       borderRadius: {
         lg: "var(--radius)",
@@ -74,4 +99,4 @@ module.exports = {
     },
   },
   plugins: [require("tailwindcss-animate")],
-}
+};
