@@ -1,35 +1,41 @@
 import express from "express";
 import cors from "cors";
 import nodemailer from "nodemailer";
-import sqlite3 from "sqlite3";
-import { open } from "sqlite";
+import pkg from "pg";
 import dotenv from "dotenv";
 
 dotenv.config();
 
+const { Pool } = pkg;
 const app = express();
 const PORT = process.env.PORT || 5000;
 
 app.use(cors());
 app.use(express.json());
 
-// SQLite setup
-let db;
+// PostgreSQL setup
+const pool = new Pool({
+  connectionString: process.env.DATABASE_URL, // Add this to your .env
+  ssl: { rejectUnauthorized: false }, // Needed for most cloud providers
+});
+
+// Ensure messages table exists
 (async () => {
-  db = await open({
-    filename: "./messages.db",
-    driver: sqlite3.Database,
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS messages (
+      id SERIAL PRIMARY KEY,
+      name TEXT,
+      email TEXT,
+      message TEXT,
+      created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    )
+  `);
+  app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
   });
-  await db.run(`CREATE TABLE IF NOT EXISTS messages (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    name TEXT,
-    email TEXT,
-    message TEXT,
-    created_at DATETIME DEFAULT CURRENT_TIMESTAMP
-  )`);
 })();
 
-// Nodemailer setup
+// Nodemailer setup (unchanged)
 const transporter = nodemailer.createTransport({
   host: process.env.EMAIL_HOST,
   port: Number(process.env.EMAIL_PORT),
@@ -46,9 +52,9 @@ app.post("/api/contact", async (req, res) => {
     return res.status(400).json({ error: "All fields are required." });
   }
   try {
-    // Store in DB
-    await db.run(
-      "INSERT INTO messages (name, email, message) VALUES (?, ?, ?)",
+    // Store in cloud DB
+    await pool.query(
+      "INSERT INTO messages (name, email, message) VALUES ($1, $2, $3)",
       [name, email, message]
     );
     // Send email
@@ -60,10 +66,7 @@ app.post("/api/contact", async (req, res) => {
     });
     res.json({ success: true });
   } catch (err) {
+    console.error(err);
     res.status(500).json({ error: "Failed to send message." });
   }
-});
-
-app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
 });
