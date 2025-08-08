@@ -74,10 +74,11 @@ const ContactSection = ({
 
               {/* Main Image */}
               <img
-                src="src\components\spider.png"
+                src="/spider.png"
                 alt="Spider-Man"
                 className="max-w-full h-auto max-h-[500px] object-contain relative z-10 animate-web-swing"
               />
+
 
               {/* Floating Spider Symbols */}
               <div className="absolute -top-8 -right-8 text-4xl animate-upside">
